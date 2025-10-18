@@ -10,4 +10,9 @@ import java.util.UUID;
 public class CategoryDomainEntity {
     private UUID id;
     private String name;
+
+    public CategoryDomainEntity(UUID id, String name) {
+        this.id = id;
+        this.name = name;
+    }
 }

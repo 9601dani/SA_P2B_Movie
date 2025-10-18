@@ -23,12 +23,12 @@ CREATE TABLE movie.movie (
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE movie.moviecategorie (
+CREATE TABLE movie.movie_category (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     movie_id UUID NOT NULL,
     category_id UUID NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (movie_id, category_id),
-    CONSTRAINT fk_moviecategory_movie FOREIGN KEY (movie_id) REFERENCES movie.movie(id),
-    CONSTRAINT fk_moviecategory_category FOREIGN KEY (category_id) REFERENCES movie.category(id)
+    CONSTRAINT fk_movie_category_movie FOREIGN KEY (movie_id) REFERENCES movie.movie(id),
+    CONSTRAINT fk_movie_category_category FOREIGN KEY (category_id) REFERENCES movie.category(id)
 );

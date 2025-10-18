@@ -1,6 +1,5 @@
 package com.codenbugs.movie.moviecategorie.infrastructure.outputadapters.persistence.entity;
 
-import com.codenbugs.movie.moviecategorie.domain.model.MovieCategorieId;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -11,23 +10,25 @@ import java.util.UUID;
 
 import static lombok.AccessLevel.PRIVATE;
 
-@Entity(name = "moviecategorie")
-@Table(name = "moviecategorie", schema = "movie")
+@Entity(name = "movie_category")
+@Table(name = "movie_category", schema = "movie")
 @Data
 @Builder(toBuilder = true)
-@IdClass(MovieCategorieId.class)
-@EqualsAndHashCode(of = {"movieId", "categoryId"})
+@EqualsAndHashCode(of = "id")
 @NoArgsConstructor
 @RequiredArgsConstructor
 @AllArgsConstructor(access = PRIVATE)
-public class MovieCategorieDbEntity {
+public class MovieCategoryDbEntity {
 
     @Id
+    @GeneratedValue
+    @Column(columnDefinition = "UUID DEFAULT uuid_generate_v4()")
+    private UUID id;
+
     @NonNull
     @Column(nullable = false)
     private UUID movieId;
 
-    @Id
     @NonNull
     @Column(nullable = false)
     private UUID categoryId;

@@ -4,7 +4,9 @@ import com.codenbugs.movie.movie.domain.model.MovieClassification;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -50,6 +52,7 @@ public class MovieDbEntity {
     @NonNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private MovieClassification classification;
 
     @NonNull
@@ -57,7 +60,7 @@ public class MovieDbEntity {
     private LocalDate releaseDate;
 
     @NonNull
-    @Column(nullable = false, columnDefinition = "BOOLEAN DEAFULT TRUE")
+    @Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT TRUE")
     private boolean active;
 
     @CreationTimestamp
