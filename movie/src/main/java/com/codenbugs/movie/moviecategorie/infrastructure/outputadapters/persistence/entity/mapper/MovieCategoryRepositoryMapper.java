@@ -22,6 +22,6 @@ public class MovieCategoryRepositoryMapper {
             return null;
         }
 
-        return new MovieCategoryDomainEntity(movieCategoryDbEntity.getCategoryId(), movieCategoryDbEntity.getMovieId());
+        return new MovieCategoryDomainEntity(movieCategoryDbEntity.getMovieId(), movieCategoryDbEntity.getCategoryId());
     }
 }

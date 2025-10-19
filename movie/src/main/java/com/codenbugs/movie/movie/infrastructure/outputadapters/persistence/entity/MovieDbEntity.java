@@ -52,7 +52,6 @@ public class MovieDbEntity {
     @NonNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private MovieClassification classification;
 
     @NonNull
