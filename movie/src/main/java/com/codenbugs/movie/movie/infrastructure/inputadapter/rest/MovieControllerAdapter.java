@@ -3,6 +3,7 @@ package com.codenbugs.movie.movie.infrastructure.inputadapter.rest;
 import com.codenbugs.movie.common.infrastructure.annotation.WebAdapter;
 import com.codenbugs.movie.movie.application.ports.input.FindMovieByIdInputPort;
 import com.codenbugs.movie.movie.application.ports.input.ListAllMoviesActiveInputPort;
+import com.codenbugs.movie.movie.application.ports.input.ListAllMoviesInputPort;
 import com.codenbugs.movie.movie.infrastructure.inputadapter.dto.MovieResponseDto;
 import com.codenbugs.movie.movie.infrastructure.inputadapter.mapper.MovieRestMapper;
 import lombok.RequiredArgsConstructor;
@@ -25,11 +26,24 @@ public class MovieControllerAdapter {
     private final MovieRestMapper mapper;
     private final ListAllMoviesActiveInputPort findingAllMoviesActiveInputPort;
     private final FindMovieByIdInputPort findMovieByIdInputPort;
+    private final ListAllMoviesInputPort findAllMoviesInputPort;
+
 
     @GetMapping("/is-active")
     @Transactional(readOnly = true)
     public ResponseEntity<List<MovieResponseDto>>  findAllMoviesActive() {
         List<MovieResponseDto> movies = findingAllMoviesActiveInputPort.findAllMoviesActive()
+                .stream()
+                .map(mapper::toMovieResponseDto)
+                .toList();
+
+        return ResponseEntity.ok(movies);
+    }
+
+    @GetMapping
+    @Transactional(readOnly = true)
+    public ResponseEntity<List<MovieResponseDto>>  findAllMovies() {
+        List<MovieResponseDto> movies = findAllMoviesInputPort.findAllMovies()
                 .stream()
                 .map(mapper::toMovieResponseDto)
                 .toList();
