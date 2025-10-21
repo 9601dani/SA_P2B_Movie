@@ -55,7 +55,13 @@ public class MovieRepositoryOutputAdapter implements ListAllMoviesActiveOutputPo
     }
 
     @Override
+    @Transactional
     public MovieDomainEntity update(MovieDomainEntity movie) {
-        return save(movie);
+        var existingDbEntity = movieDbEntityRepository.findById(movie.getId())
+                .orElseThrow(() -> new RuntimeException("Movie not found for update: " + movie.getId())); // O una NotFoundException personalizada
+        var updatedDbEntity = mapper.toDbEntity(movie, existingDbEntity);
+        var updated = movieDbEntityRepository.save(updatedDbEntity);
+
+        return mapper.toDomainEntity(updated);
     }
 }

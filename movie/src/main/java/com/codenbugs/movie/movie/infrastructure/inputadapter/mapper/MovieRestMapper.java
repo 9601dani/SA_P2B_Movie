@@ -52,8 +52,6 @@ public class MovieRestMapper {
         if (req.classification() != null) {
             classification = MovieClassification.valueOf(req.classification());
         }
-
-        // Usamos el constructor de 9 argumentos del MovieDomainEntity
         return new MovieDomainEntity(
                 null,
                 req.title(),
@@ -73,7 +71,7 @@ public class MovieRestMapper {
                 : null;
 
         return new MovieDomainEntity(
-                null,
+                id,
                 req.title(),
                 req.posterUrl(),
                 req.synopsis(),

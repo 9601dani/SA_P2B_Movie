@@ -38,4 +38,19 @@ public class MovieRepositoryMapper {
                 .active(movieDomainEntity.isActive())
                 .build();
     }
+
+    public MovieDbEntity toDbEntity(MovieDomainEntity movieDomainEntity, MovieDbEntity existingDbEntity) {
+        if (existingDbEntity == null || movieDomainEntity == null) {
+            throw new IllegalArgumentException("Entities must not be null for update mapping.");
+        }
+        existingDbEntity.setTitle(movieDomainEntity.getTitle());
+        existingDbEntity.setPosterUrl(movieDomainEntity.getPosterUrl());
+        existingDbEntity.setSynopsis(movieDomainEntity.getSynopsis());
+        existingDbEntity.setDurationMinutes(movieDomainEntity.getDurationMinutes());
+        existingDbEntity.setDirector(movieDomainEntity.getDirector());
+        existingDbEntity.setClassification(movieDomainEntity.getClassification());
+        existingDbEntity.setReleaseDate(movieDomainEntity.getReleaseDate());
+        existingDbEntity.setActive(movieDomainEntity.isActive());
+        return existingDbEntity;
+    }
 }
