@@ -1,9 +1,7 @@
 package com.codenbugs.movie.movie.infrastructure.outputadapters.persistence;
 
 import com.codenbugs.movie.common.infrastructure.annotation.PersistenceAdapter;
-import com.codenbugs.movie.movie.application.ports.output.FindMovieByIdOutputPort;
-import com.codenbugs.movie.movie.application.ports.output.ListAllMoviesActiveOutputPort;
-import com.codenbugs.movie.movie.application.ports.output.ListAllMoviesOutputPort;
+import com.codenbugs.movie.movie.application.ports.output.*;
 import com.codenbugs.movie.movie.domain.model.MovieDomainEntity;
 import com.codenbugs.movie.movie.infrastructure.outputadapters.persistence.entity.mapper.MovieRepositoryMapper;
 import com.codenbugs.movie.movie.infrastructure.outputadapters.persistence.repository.MovieDbEntityRepository;
@@ -17,7 +15,7 @@ import java.util.UUID;
 @PersistenceAdapter
 @RequiredArgsConstructor
 public class MovieRepositoryOutputAdapter implements ListAllMoviesActiveOutputPort, FindMovieByIdOutputPort,
-        ListAllMoviesOutputPort {
+        ListAllMoviesOutputPort, DeleteMovieOutputPort, SaveMovieOutputPort, UpdateMovieOutputPort {
 
     private final MovieDbEntityRepository movieDbEntityRepository;
     private final MovieRepositoryMapper mapper;
@@ -43,5 +41,21 @@ public class MovieRepositoryOutputAdapter implements ListAllMoviesActiveOutputPo
                 .stream()
                 .map(mapper::toDomainEntity)
                 .toList();
+    }
+
+    @Override
+    public MovieDomainEntity save(MovieDomainEntity movie) {
+        var db = movieDbEntityRepository.save(mapper.toDbEntity(movie));
+        return mapper.toDomainEntity(db);
+    }
+
+    @Override
+    public void deleteById(java.util.UUID id) {
+        movieDbEntityRepository.deleteById(id);
+    }
+
+    @Override
+    public MovieDomainEntity update(MovieDomainEntity movie) {
+        return save(movie);
     }
 }

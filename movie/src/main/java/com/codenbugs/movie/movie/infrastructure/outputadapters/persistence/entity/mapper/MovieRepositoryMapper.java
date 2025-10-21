@@ -21,5 +21,21 @@ public class MovieRepositoryMapper {
                 movieDbEntity.getReleaseDate(),
                 movieDbEntity.isActive());
     }
-    public MovieDbEntity toDbEntity(MovieDomainEntity movieDomainEntity) {return null;}
+    public MovieDbEntity toDbEntity(MovieDomainEntity movieDomainEntity) {
+        if (movieDomainEntity == null) {
+            throw new IllegalArgumentException("Cannot map null MovieDomainEntity to MovieDbEntity for persistence.");
+        }
+
+        return MovieDbEntity.builder()
+                .id(movieDomainEntity.getId())
+                .title(movieDomainEntity.getTitle())
+                .posterUrl(movieDomainEntity.getPosterUrl())
+                .synopsis(movieDomainEntity.getSynopsis())
+                .durationMinutes(movieDomainEntity.getDurationMinutes())
+                .director(movieDomainEntity.getDirector())
+                .classification(movieDomainEntity.getClassification())
+                .releaseDate(movieDomainEntity.getReleaseDate())
+                .active(movieDomainEntity.isActive())
+                .build();
+    }
 }
