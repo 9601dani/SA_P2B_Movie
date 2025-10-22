@@ -6,7 +6,16 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CategoryRepositoryMapper {
-    public CategoryDbEntity toDbEntity(CategoryDomainEntity categoryDomainEntity) { return null;}
+    public CategoryDbEntity toDbEntity(CategoryDomainEntity categoryDomainEntity) {
+        if (categoryDomainEntity == null) {
+            return null;
+        }
+        return CategoryDbEntity.builder()
+                .id(categoryDomainEntity.getId())
+                .name(categoryDomainEntity.getName())
+                .build();
+    }
+
 
     public CategoryDomainEntity toDomainEntity(CategoryDbEntity categoryDbEntity) {
         if (categoryDbEntity == null) {

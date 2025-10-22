@@ -1,6 +1,5 @@
 package com.codenbugs.movie.movie.infrastructure.inputadapter.mapper;
 
-import com.codenbugs.movie.category.domain.model.CategoryDomainEntity;
 import com.codenbugs.movie.category.infrastructure.inputadapter.dto.CategoryResponseDto;
 import com.codenbugs.movie.category.infrastructure.inputadapter.mapper.CategoryRestMapper;
 import com.codenbugs.movie.movie.domain.model.MovieClassification;

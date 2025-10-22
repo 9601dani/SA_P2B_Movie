@@ -12,8 +12,9 @@ public class MovieCategoryRepositoryMapper {
         }
 
         return MovieCategoryDbEntity.builder()
-                .categoryId(movieCategoryDomainEntity.getCategoryId())
+                .id(movieCategoryDomainEntity.getId())
                 .movieId(movieCategoryDomainEntity.getMovieId())
+                .categoryId(movieCategoryDomainEntity.getCategoryId())
                 .build();
 
     }
@@ -22,6 +23,10 @@ public class MovieCategoryRepositoryMapper {
             return null;
         }
 
-        return new MovieCategoryDomainEntity(movieCategoryDbEntity.getMovieId(), movieCategoryDbEntity.getCategoryId());
+        return new MovieCategoryDomainEntity(
+                movieCategoryDbEntity.getId(),
+                movieCategoryDbEntity.getMovieId(),
+                movieCategoryDbEntity.getCategoryId()
+        );
     }
 }

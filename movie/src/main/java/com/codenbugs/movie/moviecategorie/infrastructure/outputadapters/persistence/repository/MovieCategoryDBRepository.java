@@ -10,4 +10,5 @@ import java.util.UUID;
 @Repository
 public interface MovieCategoryDBRepository extends JpaRepository<MovieCategoryDbEntity, UUID> {
     List<MovieCategoryDbEntity> findAllByMovieId(UUID movieId);
+
 }
