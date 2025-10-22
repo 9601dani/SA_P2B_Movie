@@ -21,17 +21,4 @@ public class CategoryRestMapper {
                 .build();
     }
 
-    public CategoryDomainEntity toDomainEntity(CategoryRequestDto request){
-        if(request == null){
-            return null;
-        }
-        return new CategoryDomainEntity(null, request.name());
-    }
-
-    public CategoryDomainEntity toDomainEntity(UUID id, CategoryRequestDto request){
-        if(request == null){
-            return null;
-        }
-        return new CategoryDomainEntity(id, request.name());
-    }
 }

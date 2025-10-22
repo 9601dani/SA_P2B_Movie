@@ -6,6 +6,7 @@ import com.codenbugs.movie.category.domain.model.CategoryDomainEntity;
 import com.codenbugs.movie.common.application.annotations.UseCase;
 import lombok.RequiredArgsConstructor;
 
+import java.util.UUID;
 @UseCase
 @RequiredArgsConstructor
 public class UpdateCategoryUseCase implements UpdateCategoryInputPort {
@@ -13,7 +14,8 @@ public class UpdateCategoryUseCase implements UpdateCategoryInputPort {
     private final UpdateCategoryOutputPort updateCategoryOutputPort;
 
     @Override
-    public CategoryDomainEntity update(CategoryDomainEntity category) {
-        return updateCategoryOutputPort.update(category);
+    public CategoryDomainEntity update(UUID categoryId, UpdateCategoryDto categoryDto) {
+        CategoryDomainEntity categoryToUpdate = categoryDto.toDomain();
+        return updateCategoryOutputPort.update(categoryId, categoryToUpdate);
     }
 }

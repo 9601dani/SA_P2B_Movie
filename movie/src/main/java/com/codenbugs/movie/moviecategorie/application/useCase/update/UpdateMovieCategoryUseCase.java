@@ -4,7 +4,10 @@ import com.codenbugs.movie.common.application.annotations.UseCase;
 import com.codenbugs.movie.moviecategorie.application.ports.input.UpdateMovieCategoryInputPort;
 import com.codenbugs.movie.moviecategorie.application.ports.output.UpdateMovieCategoryOutputPort;
 import com.codenbugs.movie.moviecategorie.domain.model.MovieCategoryDomainEntity;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+
+import java.util.UUID;
 
 @UseCase
 @RequiredArgsConstructor
@@ -13,7 +16,9 @@ public class UpdateMovieCategoryUseCase implements UpdateMovieCategoryInputPort 
     private final UpdateMovieCategoryOutputPort updateMovieCategoryOutputPort;
 
     @Override
-    public MovieCategoryDomainEntity update(MovieCategoryDomainEntity d) {
-        return updateMovieCategoryOutputPort.update(d);
+    @Transactional
+    public MovieCategoryDomainEntity update(UUID id, UpdateMovieCategoryDto dto) {
+        MovieCategoryDomainEntity domain = dto.toDomain();
+        return updateMovieCategoryOutputPort.update(id, domain);
     }
 }

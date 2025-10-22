@@ -13,7 +13,8 @@ public class CreateMovieUseCase implements CreateMovieInputPort {
     private final SaveMovieOutputPort saveMovieOutputPort;
 
     @Override
-    public MovieDomainEntity create(MovieDomainEntity movie) {
+    public MovieDomainEntity create(CreateMovieDto movieDto) {
+        MovieDomainEntity movie = movieDto.toDomain();
         return saveMovieOutputPort.save(movie);
     }
 }

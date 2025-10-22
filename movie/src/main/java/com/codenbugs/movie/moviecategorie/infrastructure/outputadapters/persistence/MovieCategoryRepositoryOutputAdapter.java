@@ -8,6 +8,7 @@ import com.codenbugs.movie.moviecategorie.infrastructure.outputadapters.persiste
 import com.codenbugs.movie.moviecategorie.infrastructure.outputadapters.persistence.entity.mapper.MovieCategoryRepositoryMapper;
 import com.codenbugs.movie.moviecategorie.infrastructure.outputadapters.persistence.repository.MovieCategoryDBRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,6 +32,7 @@ public class MovieCategoryRepositoryOutputAdapter implements ListAllMovieCategor
                 .toList();
     }
     @Override
+    @Transactional(readOnly = true)
     public MovieCategoryDomainEntity save(MovieCategoryDomainEntity d) {
         MovieCategoryDbEntity entity = movieCategoryRepositoryMapper.toDbEntity(d);
         MovieCategoryDbEntity saved = movieCategoryDBRepository.save(entity);
@@ -38,13 +40,19 @@ public class MovieCategoryRepositoryOutputAdapter implements ListAllMovieCategor
     }
 
     @Override
-    public MovieCategoryDomainEntity update(MovieCategoryDomainEntity d) {
-        MovieCategoryDbEntity entity = movieCategoryRepositoryMapper.toDbEntity(d);
-        MovieCategoryDbEntity updated = movieCategoryDBRepository.save(entity);
+    @Transactional(readOnly = true)
+    public MovieCategoryDomainEntity update(UUID id, MovieCategoryDomainEntity movieCategoryDomain) { // <-- Nueva firma
+        MovieCategoryDbEntity existingEntity = movieCategoryDBRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("MovieCategory no encontrada para actualizar, Id: " + id)); // Mejor usar una excepción de no encontrado.
+
+        existingEntity.setMovieId(movieCategoryDomain.getMovieId());
+        existingEntity.setCategoryId(movieCategoryDomain.getCategoryId());
+        MovieCategoryDbEntity updated = movieCategoryDBRepository.save(existingEntity);
         return movieCategoryRepositoryMapper.toDomainEntity(updated);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<MovieCategoryDomainEntity> findAll() {
         return movieCategoryDBRepository.findAll().stream()
                 .map(movieCategoryRepositoryMapper::toDomainEntity)

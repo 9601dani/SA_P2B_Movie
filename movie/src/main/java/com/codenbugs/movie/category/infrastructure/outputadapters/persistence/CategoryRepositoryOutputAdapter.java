@@ -50,15 +50,13 @@ public class CategoryRepositoryOutputAdapter implements
     }
 
     @Override
-    public CategoryDomainEntity update(CategoryDomainEntity category) {
-        var existingEntity = categoryDbEntityJpaRepository.findById(category.getId())
+    public CategoryDomainEntity update(UUID categoryId, CategoryDomainEntity category) {
+        var existingEntity = categoryDbEntityJpaRepository.findById(categoryId)
                 .orElseThrow(() -> new RuntimeException("Category not found"));
-
         existingEntity.setName(category.getName());
         var updatedEntity = categoryDbEntityJpaRepository.save(existingEntity);
         return mapper.toDomainEntity(updatedEntity);
     }
-
 
     @Override
     public void deleteById(UUID id) {
@@ -69,7 +67,7 @@ public class CategoryRepositoryOutputAdapter implements
     public CategoryDomainEntity findById(UUID id) {
         return categoryDbEntityJpaRepository.findById(id)
                 .map(mapper::toDomainEntity)
-                .orElse(null); // o lanzar excepción si prefieres
+                .orElse(null);
     }
 
 }

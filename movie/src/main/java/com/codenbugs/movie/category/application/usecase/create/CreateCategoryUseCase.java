@@ -13,7 +13,8 @@ public class CreateCategoryUseCase implements CreateCategoryInputPort {
     private final SaveCategoryOutputPort saveCategoryOutputPort;
 
     @Override
-    public CategoryDomainEntity create(CategoryDomainEntity category) {
+    public CategoryDomainEntity create(CreateCategoryDto categoryDto) {
+        CategoryDomainEntity category = categoryDto.toDomain();
         return saveCategoryOutputPort.save(category);
     }
 }

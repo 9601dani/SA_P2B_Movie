@@ -44,41 +44,4 @@ public class MovieRestMapper {
                 .build();
     }
 
-
-    public MovieDomainEntity toMovieDomain(MovieRequestDto req) {
-
-        MovieClassification classification = null;
-        if (req.classification() != null) {
-            classification = MovieClassification.valueOf(req.classification());
-        }
-        return new MovieDomainEntity(
-                null,
-                req.title(),
-                req.posterUrl(),
-                req.synopsis(),
-                req.durationMinutes(),
-                req.director(),
-                classification,
-                req.releaseDate(),
-                req.active() != null ? req.active() : true
-        );
-    }
-
-    public MovieDomainEntity toMovieDomainWithId(UUID id, MovieRequestDto req) {
-        MovieClassification classification = req.classification() != null
-                ? MovieClassification.valueOf(req.classification())
-                : null;
-
-        return new MovieDomainEntity(
-                id,
-                req.title(),
-                req.posterUrl(),
-                req.synopsis(),
-                req.durationMinutes(),
-                req.director(),
-                classification,
-                req.releaseDate(),
-                req.active() != null ? req.active() : true
-        );
-    }
 }

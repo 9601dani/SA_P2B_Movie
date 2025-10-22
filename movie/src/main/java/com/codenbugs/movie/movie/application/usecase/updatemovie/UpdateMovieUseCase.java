@@ -6,6 +6,8 @@ import com.codenbugs.movie.movie.application.ports.output.UpdateMovieOutputPort;
 import com.codenbugs.movie.movie.domain.model.MovieDomainEntity;
 import lombok.RequiredArgsConstructor;
 
+import java.util.UUID;
+
 @UseCase
 @RequiredArgsConstructor
 public class UpdateMovieUseCase implements UpdateMovieInputPort {
@@ -13,7 +15,8 @@ public class UpdateMovieUseCase implements UpdateMovieInputPort {
     private final UpdateMovieOutputPort updateMovieOutputPort;
 
     @Override
-    public MovieDomainEntity update(MovieDomainEntity movie) {
-        return updateMovieOutputPort.update(movie);
+    public MovieDomainEntity update(UUID movieId, UpdateMovieDto movieDto) {
+        MovieDomainEntity movieToUpdate = movieDto.toDomain();
+        return updateMovieOutputPort.update(movieId, movieToUpdate);
     }
 }

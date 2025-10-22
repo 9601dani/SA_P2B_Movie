@@ -2,6 +2,8 @@ package com.codenbugs.movie.movie.infrastructure.inputadapter.rest;
 
 import com.codenbugs.movie.common.infrastructure.annotation.WebAdapter;
 import com.codenbugs.movie.movie.application.ports.input.*;
+import com.codenbugs.movie.movie.application.usecase.createmovie.CreateMovieDto;
+import com.codenbugs.movie.movie.application.usecase.updatemovie.UpdateMovieDto;
 import com.codenbugs.movie.movie.domain.model.MovieDomainEntity;
 import com.codenbugs.movie.movie.infrastructure.inputadapter.dto.MovieRequestDto;
 import com.codenbugs.movie.movie.infrastructure.inputadapter.dto.MovieResponseDto;
@@ -61,17 +63,25 @@ public class MovieControllerAdapter {
     }
 
     @PostMapping
-    public ResponseEntity<MovieResponseDto> createMovie(@RequestBody com.codenbugs.movie.movie.infrastructure.inputadapter.dto.MovieRequestDto req) {
-        var domain = mapper.toMovieDomain(req);
-        var created = createMovieInputPort.create(domain);
-        return ResponseEntity.status(HttpStatus.CREATED).body(mapper.toMovieResponseDto(created));
+    @Transactional
+    public ResponseEntity<MovieResponseDto> createMovie(@RequestBody @Valid MovieRequestDto movieRequestDto) {
+
+        CreateMovieDto movieDto = movieRequestDto.toDomain(); // Mapeo aquí
+        MovieDomainEntity movieDomain = createMovieInputPort.create(movieDto);
+
+        MovieResponseDto movieResponseDto = mapper.toMovieResponseDto(movieDomain); // Usa el nuevo nombre del método
+        return ResponseEntity.status(HttpStatus.CREATED).body(movieResponseDto);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MovieResponseDto> updateMovie(@PathVariable java.util.UUID id, @RequestBody com.codenbugs.movie.movie.infrastructure.inputadapter.dto.MovieRequestDto req) {
-        var domain = mapper.toMovieDomainWithId(id, req);
-        var updated = updateMovieInputPort.update(domain);
-        return ResponseEntity.ok(mapper.toMovieResponseDto(updated));
+    @Transactional
+    public ResponseEntity<MovieResponseDto> updateMovie(@PathVariable UUID id, @RequestBody @Valid MovieRequestDto movieRequestDto) {
+
+        UpdateMovieDto updateMovieDto = movieRequestDto.toUpdateDomain(); // Mapeo aquí
+        MovieDomainEntity movieDomain = updateMovieInputPort.update(id, updateMovieDto); // Pasa el ID y el DTO
+
+        MovieResponseDto movieResponseDto = mapper.toMovieResponseDto(movieDomain);
+        return ResponseEntity.status(HttpStatus.OK).body(movieResponseDto);
     }
 
     @DeleteMapping("/{id}")
