@@ -7,6 +7,8 @@ import lombok.Value;
 
 import java.time.LocalDate;
 
+@Value
+@AllArgsConstructor
 public class UpdateMovieDto {
     String title;
     String posterUrl;
@@ -17,8 +19,6 @@ public class UpdateMovieDto {
     LocalDate releaseDate;
     boolean active;
 
-    public UpdateMovieDto(String title, String posterUrl, String synopsis, Integer durationMinutes, String director, MovieClassification movieClassification, LocalDate releaseDate, boolean b) {
-    }
 
     public MovieDomainEntity toDomain(){
         return new MovieDomainEntity(
